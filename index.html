@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог товаров</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        li > ul {
+            display: none;
+        }
+        
+        .open > ul {
+            display: block;
+        }
+        
+        li {
+            cursor: pointer;
+            margin: 5px 0;
+            position: relative;
+            background-color: rgb(251, 251, 251);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        li:before {
+            content: "-";
+            position: absolute;
+            left: -10px;
+            color: #666;
+        }
+        
+        ul {
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Каталог товаров</h1>
+    
+    <ul>
+        <li>Книги
+            <ul>
+                <li>Отечественные
+                    <ul>
+                        <li>Детективы</li>
+                        <li>Научная фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+                <li>Зарубежные
+                    <ul>
+                        <li>Детективы</li>
+                        <li>Научная фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li>DVD
+            <ul>
+                <li>Отечественные
+                    <ul>
+                        <li>Детективы</li>
+                        <li>Научная фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+                <li>Зарубежные
+                    <ul>
+                        <li>Детективы</li>
+                        <li>Научная фантастика</li>
+                        <li>Исторические</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <script>
+        document.querySelector('ul').addEventListener('click', function(e) {
+            let li = e.target.closest('li');
+            if (!li) return;
+            
+            if (li.querySelector('ul')) {
+                li.classList.toggle('open');
+            } else {
+                alert('Можно перейти по ссылке');
+            }
+        });
+    </script>
+</body>
+</html>
